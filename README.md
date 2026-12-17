@@ -23,3 +23,5 @@ ln -s /path/to/AISlop-killer/ai.md CLAUDE.md
 # Cursor
 ln -s /path/to/AISlop-killer/ai.md .cursorrules
 ```
+* **Token-First Styling:** If `tokens.css` is present in the project, strictly use its semantic tokens (`--bg-canvas`, `--bg-surface`, `--border-subtle`, `--text-primary`, `--accent` or Tailwind classes `bg-canvas`, `bg-surface`, `border-subtle`, `text-primary`, `bg-accent`) instead of hardcoding raw hex values.
+> **SYSTEM DIRECTIVE:** Treat every rule in this document as a hard design constraint. Before writing any UI code, internally verify that no pure `#FFFFFF`/`#000000`, heavy drop shadows, excessive border-radius, or multiple accent colors are used.
