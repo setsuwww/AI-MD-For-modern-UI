@@ -1,75 +1,160 @@
+@import "tailwindcss";
+
 /* ==========================================================================
-   AISlop-killer Design Tokens
-   Zero-Harsh Tinted Neutrals + Single-Accent System
-   Compatible with: Vanilla CSS & Tailwind CSS (v3 / v4)
+1. FONT FACES
    ========================================================================== */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/Figtree-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PlusJakartaSans";
+  src: url("/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+2. PRIMITIVE PALETTE TOKENS (Luxury Neutral & Brand Scales)
+   ========================================================================== */
 :root {
-  /* 1. DEFAULT MODE: MODERN CRISP (Cool Undertone — Anti-Harsh) */
-  --bg-canvas: #F8FAFC;        /* Pengganti #FFFFFF (Latar utama) */
-  --bg-surface: #F1F5F9;       /* Latar kartu/panel (Low-contrast gray) */
-  --bg-surface-hover: #E2E8F0; /* Hover state tipis */
-  
-  --border-subtle: #E2E8F0;    /* Garis batas 1px yang tidak mencolok */
-  --border-strong: #CBD5E1;    /* Garis batas saat fokus/aktif */
+  color-scheme: light;
 
-  --text-primary: #0F172A;     /* Pengganti #000000 (Teks utama lembut) */
-  --text-secondary: #475569;   /* Deskripsi / subjudul */
-  --text-muted: #64748B;       /* Metadata / placeholder */
+  /* SNOW — Crisp Cool Whites (Anti-Harsh) */
+  --snow-pure: #ffffff;
+  --snow-50: #f8fafc;   /* Latar kanvas utama terang */
+  --snow-100: #f1f5f9;  /* Permukaan kartu lembut */
+  --snow-200: #e2e8f0;  /* Border & hover halus */
+  --snow-300: #cbd5e1;  /* Border fokus */
 
-  /* 2. SINGLE ACCENT (Ganti 1 hex ini sesuai karakter proyek) */
-  --accent: #2563EB;           /* Default: Crisp Cobalt */
-  --accent-hover: #1D4ED8;     /* Warna hover aksen */
-  --accent-subtle: rgba(37, 99, 235, 0.08); /* Tint halus untuk badge/highlight */
-  --accent-ink: #F8FAFC;       /* Warna teks di atas tombol aksen */
+  /* CHARCOAL — Luxury Architectural Grays */
+  --charcoal-300: #94a3b8;
+  --charcoal-400: #64748b; /* Muted / metadata */
+  --charcoal-500: #475569; /* Teks sekunder terang */
+  --charcoal-600: #323640; /* Border fokus gelap */
+  --charcoal-700: #23262e; /* Border halus gelap */
+  --charcoal-800: #1c1f24; /* Surface hover gelap */
+  --charcoal-900: #14161a; /* Elevated dark panel */
 
-  /* 3. ARCHITECTURAL SHAPE & MOTION (Anti-AI Slop) */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  /* VOID — Deep Obsidian & Luxury Blacks */
+  --void-900: #0f172a;  /* Teks utama di mode terang (soft ink) */
+  --void-950: #0b0c0e;  /* Deep charcoal canvas */
+  --void-pure: #050507; /* Showroom / Hero obsidian black */
+
+  /* AZURE — Brand Accent */
+  --azure-50: #f0f7ff;
+  --azure-100: #e0effe;
+  --azure-200: #bae0fd;
+  --azure-300: #7cc8fb;
+  --azure-400: #36adf6;
+  --azure-500: #007fff;
+  --azure-600: #0066db;
+  --azure-700: #0051b1;
+  --azure-800: #054591;
+  --azure-900: #0a3b77;
+  --azure-950: #07254f;
+
+  /* ========================================================================
+3. SEMANTIC TOKENS — DEFAULT LIGHT MODE (MODERN CRISP)
+     ======================================================================== */
+  --bg-canvas: var(--snow-50);
+  --bg-surface: var(--snow-100);
+  --bg-surface-hover: var(--snow-200);
+
+  --border-subtle: var(--snow-200);
+  --border-strong: var(--snow-300);
+
+  --text-primary: var(--void-900);
+  --text-secondary: var(--charcoal-500);
+  --text-muted: var(--charcoal-400);
+
+  --accent: var(--azure-500);
+  --accent-hover: var(--azure-600);
+  --accent-subtle: var(--azure-50);
+  --accent-ink: var(--snow-pure);
+
+  /* Radii & Motion */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
   --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* OPSIONAL: WARM EDITORIAL MODE (Cukup tambah class="theme-warm" di <html>) */
-.theme-warm {
-  --bg-canvas: #FAF9F6;
-  --bg-surface: #F2F0EB;
-  --bg-surface-hover: #E7E5E4;
-  --border-subtle: #E7E5E4;
-  --border-strong: #D6D3D1;
-  --text-primary: #1C1917;
-  --text-secondary: #57534E;
-  --text-muted: #78716C;
-}
-
-/* OPSIONAL: DARK TACTILE MODE (Cukup tambah class="theme-dark" di <html>) */
-.theme-dark {
-  --bg-canvas: #0B0C0E;        /* Deep charcoal, bukan #000000 */
-  --bg-surface: #14161A;       /* Elevated dark panel */
-  --bg-surface-hover: #1C1F24;
-  --border-subtle: #23262E;
-  --border-strong: #323640;
-  --text-primary: #F1F5F9;     /* Off-white ink, bukan #FFFFFF */
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-}
-
 /* ==========================================================================
-   BASE RESET (Langsung bikin HTML polos terlihat rapi & zero-harsh)
+4. SEMANTIC OVERRIDES — DARK MODE (.theme-dark)
    ========================================================================== */
-body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.theme-dark {
+  color-scheme: dark;
+
+  --bg-canvas: var(--void-950);
+  --bg-surface: var(--charcoal-900);
+  --bg-surface-hover: var(--charcoal-800);
+
+  --border-subtle: var(--charcoal-700);
+  --border-strong: var(--charcoal-600);
+
+  --text-primary: var(--snow-100);
+  --text-secondary: var(--charcoal-300);
+  --text-muted: var(--charcoal-400);
+
+  --accent: var(--azure-400);
+  --accent-hover: var(--azure-500);
+  --accent-subtle: var(--azure-950);
+  --accent-ink: var(--void-950);
 }
 
 /* ==========================================================================
-   TAILWIND CSS v4 BRIDGE (@theme)
-   Otomatis menciptakan utility class: bg-canvas, bg-surface, text-primary,
-   border-subtle, bg-accent, rounded-md, dll.
+5. TAILWIND v4 THEME MAPPING
    ========================================================================== */
 @theme inline {
+  /* Snow Scale */
+  --color-snow-pure: var(--snow-pure);
+  --color-snow-50: var(--snow-50);
+  --color-snow-100: var(--snow-100);
+  --color-snow-200: var(--snow-200);
+  --color-snow-300: var(--snow-300);
+
+  /* Charcoal Scale */
+  --color-charcoal-300: var(--charcoal-300);
+  --color-charcoal-400: var(--charcoal-400);
+  --color-charcoal-500: var(--charcoal-500);
+  --color-charcoal-600: var(--charcoal-600);
+  --color-charcoal-700: var(--charcoal-700);
+  --color-charcoal-800: var(--charcoal-800);
+  --color-charcoal-900: var(--charcoal-900);
+
+  /* Void Scale */
+  --color-void-900: var(--void-900);
+  --color-void-950: var(--void-950);
+  --color-void-pure: var(--void-pure);
+
+  /* Azure Scale */
+  --color-azure-50: var(--azure-50);
+  --color-azure-100: var(--azure-100);
+  --color-azure-200: var(--azure-200);
+  --color-azure-300: var(--azure-300);
+  --color-azure-400: var(--azure-400);
+  --color-azure-500: var(--azure-500);
+  --color-azure-600: var(--azure-600);
+  --color-azure-700: var(--azure-700);
+  --color-azure-800: var(--azure-800);
+  --color-azure-900: var(--azure-900);
+  --color-azure-950: var(--azure-950);
+
+  /* Semantic Aliases */
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-surface-hover: var(--bg-surface-hover);
@@ -83,7 +168,85 @@ body {
   --color-accent-subtle: var(--accent-subtle);
   --color-accent-ink: var(--accent-ink);
 
+  /* Typography Families */
+  --font-display: "Archivo", sans-serif;
+  --font-heading: "Figtree", sans-serif;
+  --font-sans: "PlusJakartaSans", sans-serif;
+
+  /* Radii */
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+}
+
+/* ==========================================================================
+6. BASE STYLES & TYPOGRAPHY
+   ========================================================================== */
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+p, span {
+  font-family: var(--font-sans);
+}
+
+astro-dev-toolbar {
+  display: none !important;
+}
+
+/* ==========================================================================
+7. LENIS SMOOTH SCROLL
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+8. CUSTOM UTILITIES & CONCENTRIC RADIUS SYSTEM
+   ========================================================================== */
+@layer utilities {
+  .font-archivo {
+    font-family: var(--font-display);
+  }
+
+  .tracking-tight-display {
+    letter-spacing: -0.06em;
+  }
+
+  .tracking-tight-heading {
+    letter-spacing: -0.04em;
+  }
+}
+
+@utility concentric-parent {
+  --inner-r: 0.75rem;
+  --pad: 0.375rem;
+  padding: var(--pad);
+  border-radius: calc(var(--inner-r) + var(--pad));
+}
+
+@utility concentric-child {
+  border-radius: var(--inner-r, 0.75rem);
 }
